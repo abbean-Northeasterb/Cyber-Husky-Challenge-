@@ -1,0 +1,2241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberHusky Challenge - October 2025</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lato', 'Roboto', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #000000, #1a1a1a);
+            color: #FFFFFF;
+            min-height: 100vh;
+            padding: 10px;
+            overflow-x: auto;
+            line-height: 1.4;
+            background-attachment: fixed;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: linear-gradient(145deg, rgba(200, 16, 46, 0.12), rgba(0, 0, 0, 0.92));
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(200, 16, 46, 0.5);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 
+                0 0 50px rgba(200, 16, 46, 0.25),
+                inset 0 0 30px rgba(255, 255, 255, 0.03);
+            min-width: 800px;
+            position: relative;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(200, 16, 46, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(164, 128, 74, 0.02) 0%, transparent 50%);
+            border-radius: 20px;
+            pointer-events: none;
+        }
+
+        /* Profile Setup Modal */
+        .profile-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .profile-setup {
+            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+        }
+
+        .profile-setup h2 {
+            color: #FF6B6B;
+            margin-bottom: 20px;
+            font-size: 2.5em;
+        }
+
+        .profile-input {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border: 2px solid #CC0000;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1.1em;
+        }
+
+        .profile-input::placeholder {
+            color: #ccc;
+        }
+
+        .avatar-selection {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .avatar-option {
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid transparent;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 2em;
+            transition: all 0.3s;
+        }
+
+        .avatar-option:hover, .avatar-option.selected {
+            border-color: #FFD700;
+            background: rgba(255, 215, 0, 0.2);
+        }
+
+        .start-btn {
+            background: linear-gradient(45deg, #CC0000, #FF6B6B);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(204, 0, 0, 0.4);
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, rgba(200, 16, 46, 0.8) 0%, rgba(200, 16, 46, 0.3) 70%, transparent 100%);
+            border: 3px solid #C8102E;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Lato', sans-serif;
+            font-weight: 900;
+            font-size: 20px;
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+            box-shadow: 
+                0 0 30px rgba(200, 16, 46, 0.6),
+                inset 0 0 20px rgba(255, 255, 255, 0.1);
+            animation: logoGlow 4s infinite alternate;
+        }
+
+        .header::after {
+            content: 'NU';
+        }
+
+        @keyframes logoGlow {
+            0% { 
+                box-shadow: 0 0 30px rgba(200, 16, 46, 0.6), inset 0 0 20px rgba(255, 255, 255, 0.1);
+                transform: translateX(-50%) scale(1);
+            }
+            100% { 
+                box-shadow: 0 0 50px rgba(200, 16, 46, 0.8), inset 0 0 30px rgba(255, 255, 255, 0.2);
+                transform: translateX(-50%) scale(1.05);
+            }
+        }
+
+        .header h1 {
+            font-size: 2.8em;
+            font-weight: 900;
+            font-family: 'Lato', 'Roboto Black', sans-serif;
+            background: linear-gradient(45deg, #C8102E, #ff0844, #ff4569, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+            margin-top: 40px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+            position: relative;
+        }
+
+        .header h1::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .header .subtitle {
+            font-size: 1.1em;
+            color: #FFFFFF;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+            font-weight: 400;
+            margin-bottom: 5px;
+        }
+
+        .northeastern-brand {
+            color: #C8102E;
+            font-weight: 700;
+            text-shadow: 0 0 10px rgba(200, 16, 46, 0.8);
+        }
+
+        .user-profile {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+        }
+
+        .user-avatar {
+            font-size: 2em;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 215, 0, 0.2);
+            border-radius: 50%;
+            border: 2px solid #FFD700;
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            display: flex;
+            justify-content: space-around;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+            margin: 10px;
+        }
+
+        .stat-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #FF6B6B;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+
+        /* Calendar Header */
+        .calendar-header {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .calendar-day-header {
+            padding: 10px;
+            background: rgba(204, 0, 0, 0.3);
+            border-radius: 10px;
+            color: #FFD700;
+        }
+
+        /* Week Themes */
+        .week-themes {
+            margin-bottom: 30px;
+        }
+
+        .week-theme-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            margin: 8px 0;
+            background: linear-gradient(145deg, rgba(51, 13, 13, 0.6), rgba(26, 10, 10, 0.6));
+            border: 1px solid #FF4500;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-left: 4px solid transparent;
+        }
+
+        .week-theme-row:hover {
+            background: linear-gradient(145deg, rgba(255, 69, 0, 0.3), rgba(255, 140, 0, 0.2));
+            transform: translateX(8px);
+            box-shadow: 0 0 20px rgba(255, 69, 0, 0.3);
+            border-left-color: #FFD700;
+        }
+
+        .week-theme-row.active {
+            border-left-color: #FFD700;
+            background: linear-gradient(145deg, rgba(218, 165, 32, 0.3), rgba(255, 215, 0, 0.2));
+            box-shadow: 0 0 25px rgba(218, 165, 32, 0.4);
+            transform: translateX(5px);
+        }
+
+        .week-theme-row:active {
+            transform: translateX(3px) scale(0.98);
+            transition: all 0.1s ease;
+        }
+
+        .week-info {
+            flex-grow: 1;
+        }
+
+        .week-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .week-description {
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+
+        .week-progress {
+            text-align: right;
+            font-size: 0.9em;
+        }
+
+        /* Calendar Grid */
+        .calendar-container {
+            background: linear-gradient(145deg, rgba(51, 13, 13, 0.6), rgba(13, 13, 26, 0.6));
+            border: 2px solid #FF4500;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 0 20px rgba(255, 69, 0, 0.2);
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+            margin-bottom: 20px;
+        }
+
+        .day-card {
+            background: linear-gradient(145deg, rgba(26, 10, 10, 0.8), rgba(13, 13, 26, 0.8));
+            border: 2px solid transparent;
+            border-radius: 8px;
+            padding: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            height: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            font-size: 0.9em;
+        }
+
+        .day-card.locked {
+            background: rgba(100, 100, 100, 0.3);
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+
+        .day-card.available {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.3), rgba(255, 165, 0, 0.2));
+            border-color: #FFD700;
+            animation: pulse 2s infinite;
+        }
+
+        .day-card.completed {
+            background: linear-gradient(135deg, rgba(0, 255, 0, 0.3), rgba(0, 200, 0, 0.2));
+            border-color: #00CC00;
+        }
+
+        .day-card.halloween {
+            background: linear-gradient(135deg, #FF4500, #8B0000);
+            animation: spooky 3s infinite alternate;
+        }
+
+        .day-card:not(.locked):hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(255, 107, 107, 0.4);
+            border-width: 3px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .day-card:not(.locked) {
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .day-card:not(.locked):active {
+            transform: translateY(-3px) scale(1.02);
+            transition: all 0.1s ease;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 20px rgba(255, 215, 0, 0.5); }
+            50% { box-shadow: 0 0 30px rgba(255, 215, 0, 0.8); }
+        }
+
+        @keyframes spooky {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(30deg); }
+        }
+
+        .day-number {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 2px;
+            color: #FFD700;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+        }
+
+        .day-status {
+            font-size: 0.6em;
+            font-weight: bold;
+            padding: 2px 4px;
+            border-radius: 6px;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 69, 0, 0.5);
+        }
+
+        .lock-icon {
+            font-size: 1.2em;
+            opacity: 0.5;
+        }
+
+        /* Challenge Modal */
+        .challenge-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            max-width: 800px;
+            margin: 50px auto;
+            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+            padding: 40px;
+            border-radius: 20px;
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 2em;
+            cursor: pointer;
+            color: #FF6B6B;
+        }
+
+        .challenge-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .challenge-title {
+            font-size: 2em;
+            margin-bottom: 10px;
+            color: #FF6B6B;
+        }
+
+        .challenge-content {
+            margin-bottom: 30px;
+        }
+
+        .question {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .options {
+            display: grid;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .option {
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid transparent;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .option:hover {
+            border-color: #FF6B6B;
+            background: rgba(255, 107, 107, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        .option:hover::before {
+            left: 100%;
+        }
+
+        .option.selected {
+            border-color: #FFD700;
+            background: rgba(255, 215, 0, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+            animation: selectedPulse 2s infinite;
+        }
+
+        @keyframes selectedPulse {
+            0%, 100% { box-shadow: 0 0 20px rgba(255, 215, 0, 0.4); }
+            50% { box-shadow: 0 0 30px rgba(255, 215, 0, 0.6); }
+        }
+
+        .submit-btn {
+            background: linear-gradient(45deg, #CC0000, #FF6B6B);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            width: 100%;
+            margin-top: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(204, 0, 0, 0.4);
+        }
+
+        .submit-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .submit-btn:active {
+            transform: translateY(-1px);
+            transition: all 0.1s ease;
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .feedback {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .feedback.correct {
+            background: rgba(0, 255, 0, 0.2);
+            border: 2px solid #00CC00;
+        }
+
+        .feedback.incorrect {
+            background: rgba(255, 0, 0, 0.2);
+            border: 2px solid #FF0000;
+        }
+
+        .tip-box {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 165, 0, 0.1));
+            border-left: 4px solid #FFD700;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        /* Confetti Animation */
+        .confetti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 3000;
+        }
+
+        .confetti-piece {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #FFD700;
+            animation: confetti-fall 3s ease-out forwards;
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Leaderboard */
+        .leaderboard {
+            background: linear-gradient(145deg, rgba(51, 13, 13, 0.8), rgba(13, 13, 26, 0.8));
+            border: 2px solid #FF4500;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            box-shadow: 0 0 20px rgba(255, 69, 0, 0.2);
+        }
+
+        .leaderboard h3 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.6em;
+            color: #FFD700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        .leaderboard-list {
+            display: grid;
+            gap: 15px;
+        }
+
+        .leaderboard-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            border-left: 5px solid transparent;
+        }
+
+        .leaderboard-item.rank-1 { border-left-color: #FFD700; }
+        .leaderboard-item.rank-2 { border-left-color: #C0C0C0; }
+        .leaderboard-item.rank-3 { border-left-color: #CD7F32; }
+        .leaderboard-item.current-user { 
+            border-left-color: #FF6B6B;
+            background: rgba(255, 107, 107, 0.2);
+        }
+
+        .player-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .player-rank {
+            font-size: 1.5em;
+            font-weight: bold;
+            width: 30px;
+        }
+
+        .player-avatar {
+            font-size: 1.5em;
+        }
+
+        .player-name {
+            font-weight: bold;
+        }
+
+        .player-score {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #FFD700;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(45deg, #00CC00, #00FF00);
+            border-radius: 5px;
+            transition: width 0.5s ease;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 5px;
+            }
+            
+            .container {
+                min-width: auto;
+                padding: 15px;
+            }
+            
+            .calendar-grid {
+                grid-template-columns: repeat(7, 1fr);
+                gap: 3px;
+            }
+            
+            .day-card {
+                height: 50px;
+                padding: 5px;
+                font-size: 0.8em;
+            }
+            
+            .day-number {
+                font-size: 1em;
+            }
+            
+            .modal-content {
+                margin: 10px;
+                padding: 15px;
+            }
+            
+            .stats-bar {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Profile Setup Modal -->
+    <div class="profile-modal" id="profileModal">
+        <div class="profile-setup">
+            <h2>🐺 Join the Pack!</h2>
+            <p>Create your CyberHusky profile to start the challenge</p>
+            
+            <input type="text" class="profile-input" id="usernameInput" placeholder="Enter your username" maxlength="20">
+            <input type="email" class="profile-input" id="emailInput" placeholder="Northeastern email (optional)">
+            
+            <p style="margin: 20px 0; font-size: 1.1em;">Choose your avatar:</p>
+            <div class="avatar-selection">
+                <div class="avatar-option" data-avatar="🐺">🐺</div>
+                <div class="avatar-option" data-avatar="🔒">🔒</div>
+                <div class="avatar-option" data-avatar="⚡">⚡</div>
+                <div class="avatar-option" data-avatar="🛡️">🛡️</div>
+                <div class="avatar-option" data-avatar="🎯">🎯</div>
+                <div class="avatar-option" data-avatar="🚀">🚀</div>
+                <div class="avatar-option" data-avatar="💎">💎</div>
+                <div class="avatar-option" data-avatar="🔥">🔥</div>
+            </div>
+            
+            <button class="start-btn" onclick="startGame()">Start My CyberHusky Journey!</button>
+        </div>
+    </div>
+
+    <div class="container" id="gameContainer" style="display: none;">
+        <div class="header">
+            <h1>🐺 CyberHusky Challenge</h1>
+            <p class="subtitle"><span class="northeastern-brand">Northeastern University</span> Cybersecurity Awareness Month</p>
+            <p class="subtitle">October 1-31, 2025 • Become a HOWLIN' HUSKY!</p>
+            
+            <div class="user-profile" id="userProfile">
+                <!-- User profile will be populated here -->
+            </div>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat-item">
+                <div class="stat-value" id="totalPoints">0</div>
+                <div class="stat-label">Total Points</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="completedDays">0</div>
+                <div class="stat-label">Days Completed</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="currentStreak">0</div>
+                <div class="stat-label">Current Streak</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="activePlayers">247<span class="live-indicator"></span></div>
+                <div class="stat-label">Active Players</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="rank">#--</div>
+                <div class="stat-label">Your Rank</div>
+            </div>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+
+        <!-- Week Themes -->
+        <div class="week-themes">
+            <h3 style="text-align: center; margin-bottom: 20px; color: #FFD700;">📅 October Cybersecurity Themes</h3>
+            <div class="week-theme-row active" data-week="1">
+                <div class="week-info">
+                    <div class="week-title">Week 1 (Oct 1-3): Cybersecurity Awareness Kickoff</div>
+                    <div class="week-description">General information & student security training</div>
+                </div>
+                <div class="week-progress" id="week1Progress">0/3 completed</div>
+            </div>
+            <div class="week-theme-row" data-week="2">
+                <div class="week-info">
+                    <div class="week-title">Week 2 (Oct 6-10): Become a HOWLIN' HUSKY</div>
+                    <div class="week-description">Recognize & report threats, phishing awareness</div>
+                </div>
+                <div class="week-progress" id="week2Progress">0/5 completed</div>
+            </div>
+            <div class="week-theme-row" data-week="3">
+                <div class="week-info">
+                    <div class="week-title">Week 3 (Oct 13-17): Protect RESEARCH</div>
+                    <div class="week-description">Research data security, CMMC certification, privacy</div>
+                </div>
+                <div class="week-progress" id="week3Progress">0/5 completed</div>
+            </div>
+            <div class="week-theme-row" data-week="4">
+                <div class="week-info">
+                    <div class="week-title">Week 4 (Oct 20-24): Start Local, Secure GLOBAL</div>
+                    <div class="week-description">Remote work, VPN, physical & supply chain security</div>
+                </div>
+                <div class="week-progress" id="week4Progress">0/5 completed</div>
+            </div>
+            <div class="week-theme-row" data-week="5">
+                <div class="week-info">
+                    <div class="week-title">Week 5 (Oct 27-31): EXPERIENCE Secure Computing</div>
+                    <div class="week-description">Daily computing security & HALLOWEEN FINALE!</div>
+                </div>
+                <div class="week-progress" id="week5Progress">0/5 completed</div>
+            </div>
+        </div>
+
+        <!-- Calendar -->
+        <div class="calendar-container">
+            <h3 style="text-align: center; margin-bottom: 20px; color: #FFD700;">🗓️ October 2025 Challenge Calendar</h3>
+            
+            <div class="calendar-header">
+                <div class="calendar-day-header">Sun</div>
+                <div class="calendar-day-header">Mon</div>
+                <div class="calendar-day-header">Tue</div>
+                <div class="calendar-day-header">Wed</div>
+                <div class="calendar-day-header">Thu</div>
+                <div class="calendar-day-header">Fri</div>
+                <div class="calendar-day-header">Sat</div>
+            </div>
+
+            <div class="calendar-grid" id="calendarGrid">
+                <!-- Calendar days will be generated here -->
+            </div>
+        </div>
+
+        <!-- Leaderboard -->
+        <div class="leaderboard">
+            <h3>🏆 Top HOWLIN' HUSKIES</h3>
+            <div class="leaderboard-list" id="leaderboardList">
+                <!-- Leaderboard will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Challenge Modal -->
+    <div class="challenge-modal" id="challengeModal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeBtn">&times;</span>
+            <div class="challenge-header">
+                <div class="challenge-title" id="challengeTitle">Daily Challenge</div>
+                <div id="challengeDate">October 1, 2025</div>
+            </div>
+            
+            <div class="challenge-content" id="challengeContent">
+                <!-- Challenge content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Confetti Container -->
+    <div class="confetti" id="confetti"></div>
+
+    <script>
+        // Game state with live player simulation
+        let gameData = {
+            username: '',
+            email: '',
+            avatar: '🐺',
+            totalPoints: 0,
+            completedDays: 0,
+            currentStreak: 0,
+            completedChallenges: new Set(),
+            startDate: new Date('2025-10-01'),
+            currentDate: new Date('2025-10-01')
+        };
+
+        // Live player count simulation
+        let activePlayerCount = 247;
+        const basePlayerCount = 200;
+        const maxPlayerCount = 350;
+
+        function simulateLivePlayerActivity() {
+            // Simulate realistic player count fluctuations
+            const timeOfDay = new Date().getHours();
+            const isBusinessHours = timeOfDay >= 8 && timeOfDay <= 22;
+            const randomChange = Math.floor(Math.random() * 10) - 5;
+            
+            if (isBusinessHours) {
+                activePlayerCount += randomChange + Math.floor(Math.random() * 3);
+            } else {
+                activePlayerCount += randomChange - Math.floor(Math.random() * 2);
+            }
+            
+            // Keep within realistic bounds
+            activePlayerCount = Math.max(basePlayerCount, Math.min(maxPlayerCount, activePlayerCount));
+            
+            // Update the display with smooth animation
+            updateActivePlayerCount();
+        }
+
+        function updateActivePlayerCount() {
+            const element = document.getElementById('activePlayers');
+            if (element) {
+                const currentCount = parseInt(element.textContent);
+                if (currentCount !== activePlayerCount) {
+                    element.classList.add('updating');
+                    setTimeout(() => {
+                        element.innerHTML = `${activePlayerCount}<span class="live-indicator"></span>`;
+                        element.classList.remove('updating');
+                    }, 200);
+                }
+            }
+        }
+
+        function animateStatUpdate(elementId, newValue) {
+            const element = document.getElementById(elementId);
+            if (element) {
+                element.classList.add('updating');
+                setTimeout(() => {
+                    element.textContent = newValue;
+                    element.classList.remove('updating');
+                }, 300);
+            }
+        }
+
+        // Mock leaderboard data
+        const leaderboardData = [
+            { name: 'Sarah M.', avatar: '🔥', points: 2840, rank: 1 },
+            { name: 'Alex R.', avatar: '🛡️', points: 2720, rank: 2 },
+            { name: 'Jordan K.', avatar: '⚡', points: 2650, rank: 3 },
+            { name: 'Casey L.', avatar: '💎', points: 2580, rank: 4 },
+            { name: 'Morgan T.', avatar: '🚀', points: 2510, rank: 5 }
+        ];
+
+        // Challenge data - COMPLETELY NEW STRUCTURE - 5 questions per day
+        const challengeDatabase = {
+            1: {
+                title: "Day 1: Welcome, Future CyberHusky! 🐺",
+                questions: [
+                    {
+                        question: "What percentage of cyber attacks start with phishing emails?",
+                        options: ["25%", "50%", "70%", "90%"],
+                        correct: 2,
+                        explanation: "Studies show that 70% of successful cyber attacks begin with phishing emails. This makes email security awareness crucial!",
+                        tip: "💡 CyberHusky Tip: Always hover over links before clicking and verify sender addresses carefully."
+                    },
+                    {
+                        question: "What should you do if you receive a suspicious email at Northeastern?",
+                        options: ["Delete it immediately", "Forward to IT Security", "Reply asking if it's real", "Click links to investigate"],
+                        correct: 1,
+                        explanation: "Always forward suspicious emails to Northeastern's IT Security team. They can investigate and protect others.",
+                        tip: "💡 CyberHusky Tip: When in doubt, report it out! IT Security wants to know about threats."
+                    },
+                    {
+                        question: "Which is the strongest password strategy?",
+                        options: ["Password123!", "NortheasternHuskies2025", "correct-horse-battery-staple-89", "MyBirthday1998!"],
+                        correct: 2,
+                        explanation: "Long passphrases with random words are much stronger than predictable passwords, even with university names.",
+                        tip: "💡 CyberHusky Tip: Use Northeastern's password manager to generate unique, strong passwords."
+                    },
+                    {
+                        question: "How often should you update your passwords?",
+                        options: ["Every week", "Only when compromised", "Every 90 days", "Never"],
+                        correct: 1,
+                        explanation: "Modern cybersecurity best practice is to change passwords only when there's evidence of compromise, but use strong, unique passwords.",
+                        tip: "💡 CyberHusky Tip: Focus on password strength and uniqueness rather than frequent changes."
+                    },
+                    {
+                        question: "What's the most important cybersecurity habit for students?",
+                        options: ["Using public Wi-Fi", "Enabling multi-factor authentication", "Sharing passwords with friends", "Disabling updates"],
+                        correct: 1,
+                        explanation: "Multi-factor authentication (MFA) is one of the most effective ways to protect your accounts from compromise.",
+                        tip: "💡 CyberHusky Tip: Enable MFA on all your important accounts, especially your myNortheastern account!"
+                    }
+                ],
+                points: 100
+            },
+            2: {
+                title: "Day 2: Password Power & MFA Magic 🔐",
+                questions: [
+                    {
+                        question: "What makes a password truly strong?",
+                        options: ["Lots of special characters", "Length and uniqueness", "Using your name", "All uppercase"],
+                        correct: 1,
+                        explanation: "Length and uniqueness are the most important factors. A long, unique password is much harder to crack.",
+                        tip: "💡 CyberHusky Tip: Think passphrase, not password! 'Pizza-Mountain-Cloud-17' beats 'P@ssw0rd!'"
+                    },
+                    {
+                        question: "Which multi-factor authentication method is most secure?",
+                        options: ["SMS text codes", "Email codes", "Authenticator app", "Security questions"],
+                        correct: 2,
+                        explanation: "Authenticator apps are more secure than SMS because they can't be intercepted or redirected by attackers.",
+                        tip: "💡 CyberHusky Tip: Use Microsoft Authenticator or Google Authenticator for the best security."
+                    },
+                    {
+                        question: "You're creating a new account. What should you do first?",
+                        options: ["Use the same password as other accounts", "Generate a unique password", "Write it down on paper", "Make it easy to remember"],
+                        correct: 1,
+                        explanation: "Every account should have a unique password. If one gets compromised, your other accounts stay safe.",
+                        tip: "💡 CyberHusky Tip: Let your password manager do the work of creating and remembering unique passwords."
+                    },
+                    {
+                        question: "A friend asks for your Netflix password. What do you do?",
+                        options: ["Share it - they're trustworthy", "Say no and explain why", "Give them an old password", "Create a shared account"],
+                        correct: 1,
+                        explanation: "Never share passwords, even with trusted friends. Explain that it's a security risk and suggest legitimate sharing options.",
+                        tip: "💡 CyberHusky Tip: Most services offer family plans or legitimate sharing options that are much safer."
+                    },
+                    {
+                        question: "What should you do if you suspect your password was compromised?",
+                        options: ["Wait and see", "Change it immediately", "Just enable MFA", "Delete the account"],
+                        correct: 1,
+                        explanation: "Change compromised passwords immediately, then enable MFA and check for any unauthorized activity.",
+                        tip: "💡 CyberHusky Tip: Act fast! The sooner you change it, the less damage an attacker can do."
+                    }
+                ],
+                points: 120
+            },
+            3: {
+                title: "Day 3: Social Engineering Defense 🛡️",
+                questions: [
+                    {
+                        question: "You get a call: 'Hi, this is Northeastern IT. We need your password to update security.' What do you do?",
+                        options: ["Provide the password", "Ask for their employee ID", "Hang up and call ITS directly", "Give partial information"],
+                        correct: 2,
+                        explanation: "Northeastern IT will NEVER ask for passwords over the phone! Always verify by calling the official number yourself.",
+                        tip: "💡 CyberHusky Tip: Real IT staff have other ways to help you without needing your password."
+                    },
+                    {
+                        question: "A stranger on campus asks to use your laptop 'just to check email quickly.' You should:",
+                        options: ["Let them use it", "Offer to check their email for them", "Politely decline", "Ask for their ID first"],
+                        correct: 2,
+                        explanation: "Never let strangers use your devices. They could install malware, steal data, or compromise your accounts.",
+                        tip: "💡 CyberHusky Tip: Direct them to public computers in the library or computer labs instead."
+                    },
+                    {
+                        question: "You receive an urgent email: 'Your account will be closed in 24 hours! Click here to verify.' What's this likely to be?",
+                        options: ["A legitimate warning", "A phishing attempt", "A system error", "A reminder"],
+                        correct: 1,
+                        explanation: "This is a classic phishing tactic using urgency and fear to make you act without thinking.",
+                        tip: "💡 CyberHusky Tip: Legitimate services rarely threaten immediate account closure. Always verify independently."
+                    },
+                    {
+                        question: "Someone claiming to be from 'campus security' asks for your student ID number over the phone. You should:",
+                        options: ["Provide it if they sound official", "Ask them to meet you in person", "Hang up and call real campus security", "Give only partial information"],
+                        correct: 2,
+                        explanation: "Real campus security wouldn't ask for this information over an unsolicited call. Always verify through official channels.",
+                        tip: "💡 CyberHusky Tip: When in doubt, hang up and call the official number from the Northeastern website."
+                    },
+                    {
+                        question: "What's the best way to verify if a request is legitimate?",
+                        options: ["Ask for more personal details", "Check if they know your name", "Contact the organization directly", "Test their knowledge"],
+                        correct: 2,
+                        explanation: "Always contact the organization through official channels you trust, not through contact info provided by the caller.",
+                        tip: "💡 CyberHusky Tip: Use phone numbers from official websites, not numbers given to you by suspicious callers."
+                    }
+                ],
+                points: 140
+            },
+            4: {
+                title: "Day 4: Secure Wi-Fi & Network Safety 📶",
+                questions: [
+                    {
+                        question: "Which Wi-Fi network is safest to use on campus?",
+                        options: ["Any open network", "NortheasternGuest", "Northeastern-Secured", "Random coffee shop Wi-Fi"],
+                        correct: 2,
+                        explanation: "Northeastern-Secured is the official encrypted network that requires authentication, making it much safer than open networks.",
+                        tip: "💡 CyberHusky Tip: Always choose encrypted networks that require login credentials over open networks."
+                    },
+                    {
+                        question: "You need internet at a coffee shop. What should you do first?",
+                        options: ["Connect to any available Wi-Fi", "Use your phone's hotspot instead", "Ask for the official Wi-Fi name", "Use public Wi-Fi but avoid sensitive activities"],
+                        correct: 1,
+                        explanation: "Your phone's hotspot is much safer than public Wi-Fi because it's encrypted and controlled by you.",
+                        tip: "💡 CyberHusky Tip: Mobile hotspots are your personal secure network - much safer than public Wi-Fi!"
+                    },
+                    {
+                        question: "What should you NEVER do on public Wi-Fi?",
+                        options: ["Check the weather", "Browse news websites", "Log into your bank account", "Stream music"],
+                        correct: 2,
+                        explanation: "Banking and other sensitive activities should never be done on public Wi-Fi due to security risks and potential eavesdropping.",
+                        tip: "💡 CyberHusky Tip: Save sensitive activities for secure, private networks or use your mobile data instead."
+                    },
+                    {
+                        question: "You see a network called 'Free_Campus_WiFi' that doesn't require a password. This is likely:",
+                        options: ["A legitimate campus service", "A honeypot/fake network", "A network error", "Safe to use"],
+                        correct: 1,
+                        explanation: "Fake networks with enticing names are often set up by attackers to steal data. Always verify network names with IT.",
+                        tip: "💡 CyberHusky Tip: If it sounds too good to be true (like 'Free' Wi-Fi), it probably is! Verify with IT first."
+                    },
+                    {
+                        question: "What's the best practice for using VPN on public networks?",
+                        options: ["VPNs aren't necessary", "Only use VPN for work", "Always use VPN on public Wi-Fi", "VPNs slow down internet too much"],
+                        correct: 2,
+                        explanation: "VPNs encrypt all your internet traffic, making public Wi-Fi much safer by preventing eavesdropping and data theft.",
+                        tip: "💡 CyberHusky Tip: Northeastern provides VPN access - use it whenever you're on public or unsecured networks!"
+                    }
+                ],
+                points: 160
+            },
+            5: {
+                title: "Day 5: Software Updates & System Security 🔄",
+                questions: [
+                    {
+                        question: "Your laptop shows 'Updates available - restart required.' You should:",
+                        options: ["Ignore it until convenient", "Install updates immediately", "Wait for major updates only", "Disable automatic updates"],
+                        correct: 1,
+                        explanation: "Security updates often patch critical vulnerabilities. Delaying updates leaves your system exposed to known threats.",
+                        tip: "💡 CyberHusky Tip: Set up automatic updates for security patches - your future self will thank you!"
+                    },
+                    {
+                        question: "Which software should you prioritize for updates?",
+                        options: ["Games and entertainment apps", "Operating system and security software", "Social media apps", "Photo editing software"],
+                        correct: 1,
+                        explanation: "OS and security software updates often contain critical security patches that protect against the latest threats.",
+                        tip: "💡 CyberHusky Tip: Security updates are like vaccines for your computer - they prevent digital diseases!"
+                    },
+                    {
+                        question: "You receive a pop-up: 'Your computer is infected! Download our security software now!' You should:",
+                        options: ["Download it immediately", "Close the pop-up and ignore it", "Call the number provided", "Share it with friends as a warning"],
+                        correct: 1,
+                        explanation: "These are fake security alerts designed to trick you into downloading malware. Legitimate security software doesn't advertise this way.",
+                        tip: "💡 CyberHusky Tip: Real security warnings come from your actual antivirus software, not random pop-ups!"
+                    },
+                    {
+                        question: "What's the main reason to keep browsers updated?",
+                        options: ["Better graphics", "New features", "Security patches", "Faster loading"],
+                        correct: 2,
+                        explanation: "Browser updates frequently include security patches that protect against malicious websites and attacks.",
+                        tip: "💡 CyberHusky Tip: Browsers are your gateway to the internet - keep them updated to stay safe online!"
+                    },
+                    {
+                        question: "How often should you restart your computer for updates?",
+                        options: ["Never", "Only when it stops working", "When updates require it", "Every hour"],
+                        correct: 2,
+                        explanation: "Many security updates only take effect after a restart. Regular restarts ensure all security patches are properly applied.",
+                        tip: "💡 CyberHusky Tip: A quick restart is a small price to pay for better security - make it a regular habit!"
+                    }
+                ],
+                points: 180
+            },
+            31: {
+                title: "🎃 HALLOWEEN CYBER NIGHTMARE FINALE! 👻",
+                type: "mega-challenge",
+                questions: [
+                    {
+                        question: "🕷️ Stage 1: A student received 'HalloweenTreats.pdf.exe' via email. What attack is this?",
+                        options: ["Ransomware", "File Extension Spoofing", "SQL Injection", "Phishing"],
+                        correct: 1,
+                        explanation: "This is file extension spoofing - the .exe extension is hidden to make malware look like a harmless PDF.",
+                        tip: "👻 Spooky Tip: Always show file extensions and be suspicious of unexpected attachments!"
+                    },
+                    {
+                        question: "🦇 Stage 2: The attacker accessed a system with 'admin/halloween123'. What was violated?",
+                        options: ["Least Privilege", "Defense in Depth", "Strong Authentication", "Data Encryption"],
+                        correct: 2,
+                        explanation: "Weak passwords like 'halloween123' violate strong authentication principles. Default accounts with weak passwords are a major security risk.",
+                        tip: "👻 Spooky Tip: Change all default passwords and use strong, unique credentials!"
+                    },
+                    {
+                        question: "🕸️ Stage 3: Research data was sent to 'definitely-not-hackers.evil'. What should have stopped this?",
+                        options: ["Firewall Rules", "Data Loss Prevention (DLP)", "Antivirus", "VPN"],
+                        correct: 1,
+                        explanation: "Data Loss Prevention (DLP) systems monitor and prevent sensitive data from leaving the organization inappropriately.",
+                        tip: "👻 Spooky Tip: DLP is like a security guard for your data - it watches what goes in and out!"
+                    },
+                    {
+                        question: "🎃 Stage 4: The malware spread through the network. What could have contained it?",
+                        options: ["Network Segmentation", "Password Changes", "Email Filters", "User Training"],
+                        correct: 0,
+                        explanation: "Network segmentation isolates different parts of the network, preventing malware from spreading throughout the entire system.",
+                        tip: "👻 Spooky Tip: Don't put all your digital eggs in one network basket!"
+                    },
+                    {
+                        question: "💀 Final Stage: How could this Halloween nightmare have been prevented?",
+                        options: ["Better costumes", "Layered security approach", "Avoiding October", "Magic spells"],
+                        correct: 1,
+                        explanation: "A layered security approach (defense in depth) combines multiple security controls to prevent, detect, and respond to threats.",
+                        tip: "👻 Ultimate CyberHusky Wisdom: Security is like a Halloween costume - it works best with multiple layers!"
+                    }
+                ],
+                points: 500,
+                bonus: "Complete all 5 stages correctly for the ultimate HALLOWEEN HUSKY BONUS! 🐺🎃"
+            }
+        };
+
+        // Use the new database
+        const challenges = challengeDatabase;
+
+        // Initialize profile setup
+        function initProfileSetup() {
+            // Avatar selection
+            document.querySelectorAll('.avatar-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    document.querySelectorAll('.avatar-option').forEach(o => o.classList.remove('selected'));
+                    this.classList.add('selected');
+                });
+            });
+            
+            // Pre-select first avatar
+            document.querySelector('.avatar-option').classList.add('selected');
+        }
+
+        function startGame() {
+            const username = document.getElementById('usernameInput').value.trim();
+            const email = document.getElementById('emailInput').value.trim();
+            const selectedAvatar = document.querySelector('.avatar-option.selected');
+            
+            if (!username) {
+                alert('Please enter a username to continue!');
+                return;
+            }
+            
+            if (username.length < 3) {
+                alert('Username must be at least 3 characters long!');
+                return;
+            }
+            
+            // Save user data
+            gameData.username = username;
+            gameData.email = email;
+            gameData.avatar = selectedAvatar ? selectedAvatar.dataset.avatar : '🐺';
+            
+            // Hide profile modal and show game
+            document.getElementById('profileModal').style.display = 'none';
+            document.getElementById('gameContainer').style.display = 'block';
+            
+            // Initialize game
+            initGame();
+        }
+
+        function initGame() {
+            try {
+                setupUserProfile();
+                generateCalendar();
+                updateStats();
+                updateLeaderboard();
+                setupWeekThemes();
+                
+                // Simulate passage of time (for demo purposes)
+                // In production, remove this setTimeout
+                setTimeout(() => {
+                    // Only advance if we're still on day 1 for demo
+                    if (gameData.completedDays === 0) {
+                        // advanceDay(); // Commented out to prevent auto-advancement
+                    }
+                }, 10000);
+            } catch (error) {
+                console.error('Error initializing game:', error);
+            }
+        }
+
+        function setupUserProfile() {
+            const userProfile = document.getElementById('userProfile');
+            userProfile.innerHTML = `
+                <div class="user-avatar">${gameData.avatar}</div>
+                <div>
+                    <div class="player-name" style="font-size: 1.2em;">${gameData.username}</div>
+                    <div style="opacity: 0.8;">Ready to become a HOWLIN' HUSKY!</div>
+                </div>
+            `;
+        }
+
+        function generateCalendar() {
+            const grid = document.getElementById('calendarGrid');
+            grid.innerHTML = '';
+            
+            const startDate = new Date('2025-10-01');
+            const currentDate = new Date();
+            
+            // FOR PREVIEW: Temporarily unlock all days so you can test the games
+            // REMOVE this line when going live - it will use real dates automatically
+            currentDate.setFullYear(2025, 9, 31); // Unlock all October days for preview
+            
+            const startDay = startDate.getDay(); // Day of week (0 = Sunday)
+            
+            // Add empty cells for days before October 1st
+            for (let i = 0; i < startDay; i++) {
+                const emptyCell = document.createElement('div');
+                grid.appendChild(emptyCell);
+            }
+            
+            // Generate October days with preview unlocking
+            for (let day = 1; day <= 31; day++) {
+                const dayCard = document.createElement('div');
+                const dayDate = new Date('2025-10-' + day.toString().padStart(2, '0'));
+                
+                let status = 'locked';
+                let isToday = false;
+                
+                // For preview: unlock all days
+                status = gameData.completedChallenges.has(day) ? 'completed' : 'available';
+                if (day === new Date().getDate() && new Date().getMonth() === 9) {
+                    isToday = true;
+                }
+                
+                dayCard.className = `day-card ${status}`;
+                if (day === 31) dayCard.classList.add('halloween');
+                if (isToday && status === 'available') dayCard.classList.add('today');
+                
+                let statusText = status.toUpperCase();
+                let tooltipMessage = '';
+                
+                if (status === 'available') {
+                    tooltipMessage = `Click to preview Day ${day}'s cybersecurity challenge`;
+                    statusText = day === 31 ? '🎃 FINALE' : 'PREVIEW';
+                } else if (status === 'completed') {
+                    statusText = '✅ DONE';
+                    tooltipMessage = `Day ${day} completed! Click to review`;
+                }
+                
+                dayCard.innerHTML = `
+                    <div class="day-number">${day}</div>
+                    <div class="day-status" style="font-size: 0.6em;">${statusText}</div>
+                `;
+                
+                dayCard.title = tooltipMessage;
+                dayCard.addEventListener('click', () => openChallenge(day));
+                
+                grid.appendChild(dayCard);
+            }
+            
+            // Add preview notice
+            updateGameStatus(currentDate, true);
+        }
+
+        function updateGameStatus(currentDate, isPreview = false) {
+            // Remove existing status message
+            const existingStatus = document.getElementById('gameStatus');
+            if (existingStatus) existingStatus.remove();
+            
+            let statusMessage = '';
+            
+            if (isPreview) {
+                const completedCount = gameData.completedDays;
+                statusMessage = `🎮 PREVIEW MODE: All ${31} challenges unlocked for testing • ${completedCount} completed so far • Click any day to try it! 🐺`;
+            }
+            
+            if (statusMessage) {
+                const statusDiv = document.createElement('div');
+                statusDiv.id = 'gameStatus';
+                statusDiv.style.cssText = `
+                    text-align: center;
+                    padding: 15px;
+                    background: rgba(200, 16, 46, 0.2);
+                    border: 2px solid #C8102E;
+                    border-radius: 10px;
+                    margin-bottom: 20px;
+                    font-size: 1.1em;
+                    font-weight: bold;
+                    animation: previewGlow 3s infinite alternate;
+                `;
+                statusDiv.textContent = statusMessage;
+                
+                const container = document.querySelector('.calendar-container');
+                container.insertBefore(statusDiv, container.firstChild);
+            }
+        }
+
+        // Add preview glow animation
+        const previewGlowKeyframes = `
+            @keyframes previewGlow {
+                0% { box-shadow: 0 0 15px rgba(200, 16, 46, 0.3); }
+                100% { box-shadow: 0 0 25px rgba(200, 16, 46, 0.6); }
+            }
+        `;
+        
+        const previewStyleSheet = document.createElement('style');
+        previewStyleSheet.textContent = previewGlowKeyframes;
+        document.head.appendChild(previewStyleSheet);
+
+        function setupWeekThemes() {
+            document.querySelectorAll('.week-theme-row').forEach(row => {
+                row.addEventListener('click', function() {
+                    document.querySelectorAll('.week-theme-row').forEach(r => r.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const week = this.dataset.week;
+                    highlightWeek(week);
+                });
+            });
+        }
+
+        function highlightWeek(week) {
+            let startDay, endDay;
+            
+            switch(parseInt(week)) {
+                case 1: startDay = 1; endDay = 3; break;
+                case 2: startDay = 6; endDay = 10; break;
+                case 3: startDay = 13; endDay = 17; break;
+                case 4: startDay = 20; endDay = 24; break;
+                case 5: startDay = 27; endDay = 31; break;
+                default: startDay = 1; endDay = 3; break;
+            }
+            
+            document.querySelectorAll('.day-card').forEach((card, index) => {
+                // Calculate actual day number (accounting for empty cells at start)
+                const startDate = new Date('2025-10-01');
+                const startDayOfWeek = startDate.getDay();
+                const actualDay = index - startDayOfWeek + 1;
+                
+                if (actualDay >= startDay && actualDay <= endDay && actualDay >= 1 && actualDay <= 31) {
+                    card.style.border = '3px solid #FFFFFF';
+                    card.style.transform = 'scale(1.05)';
+                    card.style.boxShadow = '0 0 15px rgba(255, 255, 255, 0.6)';
+                } else {
+                    card.style.border = '2px solid transparent';
+                    card.style.transform = 'scale(1)';
+                    card.style.boxShadow = '';
+                }
+            });
+        }
+
+        function openChallenge(day) {
+            try {
+                console.log('Opening challenge for day:', day);
+                
+                // Double-check that this day should be accessible
+                const currentDate = new Date();
+                const dayDate = new Date('2025-10-' + day.toString().padStart(2, '0'));
+                
+                // Prevent access to future days (security measure)
+                if (dayDate > currentDate && currentDate.getFullYear() === 2025 && currentDate.getMonth() === 9) {
+                    alert(`🔒 This challenge isn't available yet! It unlocks on October ${day}, 2025. Come back tomorrow! 🐺`);
+                    return;
+                }
+                
+                let challenge;
+                if (challengeDatabase[day]) {
+                    challenge = challengeDatabase[day];
+                    console.log('Using predefined challenge for day', day);
+                } else {
+                    challenge = generateDailyChallenge(day);
+                    console.log('Using generated challenge for day', day);
+                }
+                
+                // More detailed logging
+                console.log('Challenge title:', challenge.title);
+                console.log('Challenge type:', challenge.type || 'regular');
+                console.log('Challenge has questions:', !!challenge.questions);
+                if (challenge.questions) {
+                    console.log('Number of questions:', challenge.questions.length);
+                    console.log('First question structure:', JSON.stringify(challenge.questions[0], null, 2));
+                }
+                
+                if (!challenge) {
+                    throw new Error('No challenge data found');
+                }
+                
+                if (!challenge.questions || !Array.isArray(challenge.questions) || challenge.questions.length === 0) {
+                    throw new Error('Invalid or missing questions array');
+                }
+                
+                // Validate first question structure
+                const firstQuestion = challenge.questions[0];
+                console.log('Validating first question:', firstQuestion);
+                
+                if (!firstQuestion.options || !Array.isArray(firstQuestion.options)) {
+                    throw new Error(`First question missing options array. Question structure: ${JSON.stringify(firstQuestion)}`);
+                }
+                
+                const titleElement = document.getElementById('challengeTitle');
+                const dateElement = document.getElementById('challengeDate');
+                
+                if (titleElement) titleElement.textContent = challenge.title;
+                if (dateElement) {
+                    const dateStr = `October ${day}, 2025`;
+                    const isToday = dayDate.toDateString() === currentDate.toDateString();
+                    const todayIndicator = isToday ? ' (Today!)' : '';
+                    dateElement.textContent = dateStr + todayIndicator;
+                }
+                
+                console.log('About to load challenge content...');
+                
+                // Call the NEW function instead
+                setupChallengeDisplay(challenge, day);
+                
+                const modal = document.getElementById('challengeModal');
+                if (modal) modal.style.display = 'block';
+                
+            } catch (error) {
+                console.error('Error opening challenge:', error);
+                console.error('Error stack:', error.stack);
+                alert(`Sorry, there was an error loading the challenge: ${error.message}`);
+            }
+        }
+
+        function setupChallengeDisplay(challengeData, dayNumber) {
+            console.log('=== setupChallengeDisplay START ===');
+            console.log('Challenge data:', challengeData.title);
+            
+            const contentElement = document.getElementById('challengeContent');
+            if (!contentElement) {
+                console.error('Content element not found');
+                return;
+            }
+            
+            try {
+                console.log('Creating challenge HTML...');
+                
+                let challengeHTML = '';
+                const questionCount = challengeData.questions.length;
+                
+                if (challengeData.type === 'mega-challenge') {
+                    challengeHTML = createHalloweenChallengeHTML(challengeData, dayNumber, questionCount);
+                } else {
+                    challengeHTML = createRegularChallengeHTML(challengeData, dayNumber, questionCount);
+                }
+                
+                console.log('Setting content HTML...');
+                contentElement.innerHTML = challengeHTML;
+                console.log('Content HTML set successfully');
+                
+                // Reset challenge state
+                currentChallengeDay = dayNumber;
+                currentQuestionIndex = 0;
+                correctAnswers = 0;
+                
+                console.log('Loading first question...');
+                displayQuestion(challengeData.questions[0]);
+                console.log('=== setupChallengeDisplay SUCCESS ===');
+                
+            } catch (error) {
+                console.error('Error in setupChallengeDisplay:', error);
+                contentElement.innerHTML = '<p>Error loading challenge. Please try again.</p>';
+            }
+        }
+        
+        function createHalloweenChallengeHTML(challengeData, dayNumber, questionCount) {
+            return '<div class="halloween-special" style="padding: 20px; border-radius: 15px; margin-bottom: 20px; background: linear-gradient(135deg, #FF4500, #8B0000);">' +
+                '<h3>🎃 MEGA HALLOWEEN CHALLENGE 🎃</h3>' +
+                '<p>Defeat the cyber nightmare and save Northeastern University!</p>' +
+                '<p><strong>' + (challengeData.bonus || 'Complete all stages!') + '</strong></p>' +
+                '</div>' +
+                '<div id="questionContainer"></div>' +
+                '<div class="challenge-progress">' +
+                '<div>Question <span id="currentQuestion">1</span> of ' + questionCount + '</div>' +
+                '<div class="progress-bar" style="margin: 10px 0;">' +
+                '<div class="progress-fill" id="challengeProgress" style="width: 0%;"></div>' +
+                '</div>' +
+                '</div>' +
+                '<button class="submit-btn" id="nextQuestionBtn" onclick="nextQuestion(' + dayNumber + ')">Answer Question</button>' +
+                '<div class="feedback" id="feedback"></div>';
+        }
+        
+        function createRegularChallengeHTML(challengeData, dayNumber, questionCount) {
+            return '<div style="text-align: center; margin-bottom: 20px;">' +
+                '<h3>Complete all 5 questions to master today\'s cybersecurity skills! 🐺</h3>' +
+                '</div>' +
+                '<div id="questionContainer"></div>' +
+                '<div class="challenge-progress">' +
+                '<div>Question <span id="currentQuestion">1</span> of ' + questionCount + '</div>' +
+                '<div class="progress-bar" style="margin: 10px 0;">' +
+                '<div class="progress-fill" id="challengeProgress" style="width: 0%;"></div>' +
+                '</div>' +
+                '</div>' +
+                '<button class="submit-btn" id="nextQuestionBtn" onclick="nextQuestion(' + dayNumber + ')">Answer Question</button>' +
+                '<div class="feedback" id="feedback"></div>';
+        }
+        
+        function displayQuestion(questionData) {
+            console.log('=== displayQuestion START ===');
+            console.log('Question:', questionData.question);
+            
+            const container = document.getElementById('questionContainer');
+            if (!container) {
+                console.error('Question container not found');
+                return;
+            }
+            
+            try {
+                let optionsHTML = '';
+                for (let i = 0; i < questionData.options.length; i++) {
+                    optionsHTML += '<div class="option" onclick="selectOption(this, ' + i + ')">' + questionData.options[i] + '</div>';
+                }
+                
+                let questionHTML = '<div class="question">' +
+                    '<h3>' + questionData.question + '</h3>' +
+                    '<div class="options">' + optionsHTML + '</div>' +
+                    '</div>';
+                
+                if (questionData.tip) {
+                    questionHTML += '<div class="tip-box">' + questionData.tip + '</div>';
+                }
+                
+                container.innerHTML = questionHTML;
+                console.log('=== displayQuestion SUCCESS ===');
+                
+            } catch (error) {
+                console.error('Error in displayQuestion:', error);
+                container.innerHTML = '<p>Error loading question.</p>';
+            }
+        }
+
+        function loadChallengeContent(challenge, day) {
+            const content = document.getElementById('challengeContent');
+            
+            if (challenge.type === 'mega-challenge') {
+                content.innerHTML = `
+                    <div class="halloween-special" style="padding: 20px; border-radius: 15px; margin-bottom: 20px; background: linear-gradient(135deg, #FF4500, #8B0000);">
+                        <h3>🎃 MEGA HALLOWEEN CHALLENGE 🎃</h3>
+                        <p>Defeat the cyber nightmare and save Northeastern University!</p>
+                        <p><strong>${challenge.bonus}</strong></p>
+                    </div>
+                    
+                    ${challenge.stages.map((stage, index) => `
+                        <div class="question" id="stage${index}">
+                            <h4>${stage.question}</h4>
+                            <div class="options">
+                                ${stage.options.map((option, i) => `
+                                    <div class="option" onclick="selectOption(this, ${i}, ${index})">${option}</div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `).join('')}
+                    
+                    <button class="submit-btn" onclick="submitMegaChallenge(${day})">🎃 DEFEAT THE CYBER NIGHTMARE! 🎃</button>
+                    <div class="feedback" id="feedback"></div>
+                `;
+            } else {
+                content.innerHTML = `
+                    <div class="question">
+                        <h3>${challenge.question}</h3>
+                        <div class="options">
+                            ${challenge.options.map((option, index) => `
+                                <div class="option" onclick="selectOption(this, ${index})">${option}</div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    
+                    ${challenge.tip ? `<div class="tip-box">${challenge.tip}</div>` : ''}
+                    
+                    <button class="submit-btn" onclick="submitAnswer(${challenge.correct}, '${challenge.explanation}', ${challenge.points}, ${day})">Submit Answer</button>
+                    <div class="feedback" id="feedback"></div>
+                `;
+            }
+        }
+
+        function selectOption(element, index, stageIndex) {
+            // Remove previous selections in the same question container
+            const parentContainer = element.closest('.question') || element.parentNode.parentNode;
+            const options = parentContainer.querySelectorAll('.option');
+            options.forEach(opt => opt.classList.remove('selected'));
+            
+            // Select current option
+            element.classList.add('selected');
+            element.dataset.selected = index;
+        }
+
+        // Challenge state variables
+        let currentChallengeDay = 1;
+        let currentQuestionIndex = 0;
+        let correctAnswers = 0;
+
+        function loadQuestion(questionData) {
+            console.log('loadQuestion called with:', questionData);
+            
+            const container = document.getElementById('questionContainer');
+            if (!container) {
+                console.error('Question container not found');
+                return;
+            }
+            
+            if (!questionData) {
+                console.error('No question data provided');
+                return;
+            }
+            
+            if (!questionData.options) {
+                console.error('Question data missing options:', questionData);
+                return;
+            }
+            
+            if (!Array.isArray(questionData.options)) {
+                console.error('Question options is not an array:', questionData.options);
+                return;
+            }
+            
+            console.log('Question validation passed, creating HTML...');
+            
+            try {
+                const optionsHtml = questionData.options.map((option, index) => `
+                    <div class="option" onclick="selectOption(this, ${index})">${option}</div>
+                `).join('');
+                
+                console.log('Options HTML created successfully');
+                
+                container.innerHTML = `
+                    <div class="question">
+                        <h3>${questionData.question}</h3>
+                        <div class="options">
+                            ${optionsHtml}
+                        </div>
+                    </div>
+                    
+                    ${questionData.tip ? `<div class="tip-box">${questionData.tip}</div>` : ''}
+                `;
+                
+                console.log('Question loaded successfully');
+                
+            } catch (error) {
+                console.error('Error creating question HTML:', error);
+                console.error('Error stack:', error.stack);
+                container.innerHTML = '<p>Error loading question. Please try again.</p>';
+            }
+        }
+
+        function nextQuestion(day) {
+            try {
+                const selectedOptions = document.querySelectorAll('.option.selected');
+                const feedback = document.getElementById('feedback');
+                
+                if (selectedOptions.length === 0) {
+                    alert('Please select an answer first! 🐺');
+                    return;
+                }
+
+                const challenge = challenges[day] || generateDailyChallenge(day);
+                if (!challenge.questions || currentQuestionIndex >= challenge.questions.length) {
+                    console.error('Invalid question index or missing questions');
+                    return;
+                }
+
+                const currentQuestion = challenge.questions[currentQuestionIndex];
+                const selectedIndex = parseInt(selectedOptions[0].dataset.selected);
+                const isCorrect = selectedIndex === currentQuestion.correct;
+
+                if (isCorrect) {
+                    correctAnswers++;
+                    feedback.style.display = 'block';
+                    feedback.className = 'feedback correct';
+                    feedback.innerHTML = `
+                        <h4>🎉 Correct! 🐺</h4>
+                        <p>${currentQuestion.explanation}</p>
+                    `;
+                } else {
+                    feedback.style.display = 'block';
+                    feedback.className = 'feedback incorrect';
+                    feedback.innerHTML = `
+                        <h4>🐺 Not quite right!</h4>
+                        <p>${currentQuestion.explanation}</p>
+                    `;
+                }
+
+                // Update progress
+                currentQuestionIndex++;
+                const progress = (currentQuestionIndex / challenge.questions.length) * 100;
+                const progressBar = document.getElementById('challengeProgress');
+                if (progressBar) {
+                    progressBar.style.width = `${progress}%`;
+                }
+                const currentQuestionSpan = document.getElementById('currentQuestion');
+                if (currentQuestionSpan) {
+                    currentQuestionSpan.textContent = Math.min(currentQuestionIndex + 1, challenge.questions.length);
+                }
+
+                // Check if we've completed all questions
+                if (currentQuestionIndex >= challenge.questions.length) {
+                    setTimeout(() => {
+                        completeChallenge(day, correctAnswers, challenge.questions.length);
+                    }, 2000);
+                } else {
+                    // Load next question after a short delay
+                    setTimeout(() => {
+                        feedback.style.display = 'none';
+                        loadQuestion(challenge.questions[currentQuestionIndex]);
+                        
+                        // Update button text for last question
+                        const btn = document.getElementById('nextQuestionBtn');
+                        if (btn && currentQuestionIndex === challenge.questions.length - 1) {
+                            btn.textContent = day === 31 ? '🎃 Complete Halloween Challenge! 🎃' : 'Complete Challenge! 🐺';
+                        }
+                    }, 2000);
+                }
+            } catch (error) {
+                console.error('Error in nextQuestion:', error);
+                alert('Sorry, there was an error processing your answer. Please try again!');
+            }
+        }
+
+        function completeChallenge(day, correct, total) {
+            const feedback = document.getElementById('feedback');
+            const challengeData = challengeDatabase[day] || generateDailyChallenge(day);
+            const pointsEarned = Math.floor((correct / total) * challengeData.points);
+            
+            console.log(`Completing challenge for day ${day}: ${correct}/${total} correct`);
+            
+            // Add points and update stats for the CORRECT day
+            gameData.totalPoints += pointsEarned;
+            gameData.completedDays++;
+            gameData.completedChallenges.add(day); // Make sure we're adding the right day
+            
+            if (correct === total) {
+                // Perfect score bonus
+                const perfectBonus = 50;
+                gameData.totalPoints += perfectBonus;
+                gameData.currentStreak++;
+                
+                // Show confetti for perfect score
+                showConfetti(day === 31);
+                
+                feedback.className = 'feedback correct';
+                feedback.innerHTML = `
+                    <div style="text-align: center; padding: 20px;">
+                        <h2>🎉 PERFECT SCORE! 🎉</h2>
+                        <p style="font-size: 1.3em; margin: 15px 0;"><strong>+${pointsEarned + perfectBonus} points!</strong></p>
+                        <p>You got all ${total} questions correct!</p>
+                        <p style="color: #FFFFFF; font-size: 1.1em;">Perfect Score Bonus: +${perfectBonus} points!</p>
+                        <p style="margin-top: 20px;">🐺 <strong>You're becoming a true CyberHusky!</strong> 🐺</p>
+                        ${day === 31 ? '<p style="color: #A4804A; font-size: 1.2em;">🎃 HALLOWEEN CHAMPION! 🎃</p>' : ''}
+                    </div>
+                `;
+            } else {
+                gameData.currentStreak = 0;
+                feedback.className = 'feedback incorrect';
+                feedback.innerHTML = `
+                    <div style="text-align: center; padding: 20px;">
+                        <h3>📚 Good effort! Keep learning! 🐺</h3>
+                        <p>You got ${correct} out of ${total} questions correct.</p>
+                        <p><strong>+${pointsEarned} points earned!</strong></p>
+                        <p>Every question helps you become a stronger CyberHusky! 💪</p>
+                    </div>
+                `;
+            }
+            
+            // Update UI with a delay to show feedback first
+            setTimeout(() => {
+                console.log(`Updating day card ${day} to completed`);
+                updateDayCard(day, 'completed');
+                updateStats();
+                updateWeekProgress();
+                updateLeaderboard();
+                
+                // Regenerate calendar to reflect completion
+                generateCalendar();
+            }, 1500);
+            
+            // Hide the next button since challenge is complete
+            const nextBtn = document.getElementById('nextQuestionBtn');
+            if (nextBtn) {
+                nextBtn.style.display = 'none';
+            }
+        }
+
+        function submitMegaChallenge(day) {
+            const stages = document.querySelectorAll('[id^="stage"]');
+            let correctAnswers = 0;
+            const totalStages = challenges[31].stages.length;
+            
+            stages.forEach((stage, index) => {
+                const selected = stage.querySelector('.option.selected');
+                if (selected && parseInt(selected.dataset.selected) === challenges[31].stages[index].correct) {
+                    correctAnswers++;
+                }
+            });
+
+            const feedback = document.getElementById('feedback');
+            
+            if (correctAnswers === totalStages) {
+                const basePoints = 500;
+                const bonusPoints = 200; // Halloween bonus
+                const totalPoints = basePoints + bonusPoints;
+                
+                gameData.totalPoints += totalPoints;
+                gameData.completedDays++;
+                gameData.completedChallenges.add(day);
+                
+                // Epic confetti for Halloween victory
+                showConfetti(true);
+                
+                setTimeout(() => {
+                    updateDayCard(day, 'completed');
+                    updateStats();
+                    updateWeekProgress();
+                    updateLeaderboard();
+                }, 2000);
+
+                feedback.style.display = 'block';
+                feedback.className = 'feedback correct';
+                feedback.innerHTML = `
+                    <div style="text-align: center; padding: 20px;">
+                        <h2>🎃👻 LEGENDARY CYBERHUSK VICTORY! 👻🎃</h2>
+                        <p style="font-size: 1.3em; margin: 15px 0;"><strong>+${totalPoints} POINTS!</strong></p>
+                        <p style="font-size: 1.1em; color: #FFD700;">🐺 YOU ARE NOW A TRUE HOWLIN' HUSKY! 🐺</p>
+                        <p>You've completed the ultimate cybersecurity challenge and saved Northeastern from the cyber nightmare!</p>
+                        <p style="margin-top: 20px;">🏆 <strong>CYBERSECURITY MASTER ACHIEVED!</strong> 🏆</p>
+                    </div>
+                `;
+            } else {
+                feedback.style.display = 'block';
+                feedback.className = 'feedback incorrect';
+                feedback.innerHTML = `
+                    <h4>💀 The cyber nightmare continues... 💀</h4>
+                    <p>You defeated ${correctAnswers} out of ${totalStages} stages.</p>
+                    <p>The digital spirits are not yet satisfied! Study the cybersecurity principles and try again tomorrow, brave CyberHusky! 🐺</p>
+                `;
+            }
+        }
+
+        function showConfetti(isHalloween = false) {
+            const confettiContainer = document.getElementById('confetti');
+            if (!confettiContainer) return; // Safety check
+            
+            const colors = isHalloween ? 
+                ['#FF4500', '#FFD700', '#8B0000', '#FF6347', '#DAA520', '#DC143C'] : 
+                ['#FFD700', '#FF4500', '#32CD32', '#FF6347', '#DAA520'];
+            
+            // Create more confetti pieces for Halloween
+            const pieceCount = isHalloween ? 120 : 60;
+            
+            for (let i = 0; i < pieceCount; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                piece.style.left = Math.random() * 100 + '%';
+                piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                piece.style.animationDelay = Math.random() * 2 + 's';
+                piece.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                piece.style.width = (Math.random() * 6 + 6) + 'px';
+                piece.style.height = piece.style.width;
+                
+                // Add some variety to shapes
+                if (Math.random() > 0.7) {
+                    piece.style.borderRadius = '50%';
+                }
+                
+                confettiContainer.appendChild(piece);
+                
+                // Remove piece after animation
+                setTimeout(() => {
+                    if (piece && piece.parentNode) {
+                        piece.remove();
+                    }
+                }, 5000);
+            }
+        }
+
+        function updateDayCard(day, status) {
+            console.log(`updateDayCard called: day ${day}, status ${status}`);
+            
+            const calendarGrid = document.getElementById('calendarGrid');
+            if (!calendarGrid) {
+                console.error('Calendar grid not found');
+                return;
+            }
+            
+            const cards = calendarGrid.querySelectorAll('.day-card');
+            
+            // Account for empty cells at the start of the month
+            const startDate = new Date('2025-10-01');
+            const startDayOfWeek = startDate.getDay(); // 0 = Sunday
+            
+            // The card index should be: startDayOfWeek + day - 1
+            const cardIndex = startDayOfWeek + day - 1;
+            
+            console.log(`Looking for card at index ${cardIndex} for day ${day}`);
+            console.log(`Start day of week: ${startDayOfWeek}, Total cards: ${cards.length}`);
+            
+            if (cardIndex >= 0 && cardIndex < cards.length) {
+                const card = cards[cardIndex];
+                console.log(`Found card for day ${day}:`, card);
+                
+                if (card) {
+                    // Update the card's status
+                    card.className = `day-card ${status}`;
+                    if (day === 31) card.classList.add('halloween');
+                    
+                    // Update the content
+                    let statusText = status.toUpperCase();
+                    if (status === 'completed') {
+                        statusText = '✅ DONE';
+                    }
+                    
+                    card.innerHTML = `
+                        <div class="day-number">${day}</div>
+                        <div class="day-status" style="font-size: 0.6em;">${statusText}</div>
+                    `;
+                    
+                    card.title = 'Challenge completed! Click to review';
+                    
+                    console.log(`Successfully updated day ${day} card to ${status}`);
+                } else {
+                    console.error(`Card at index ${cardIndex} is null`);
+                }
+            } else {
+                console.error(`Card index ${cardIndex} is out of bounds (0-${cards.length-1})`);
+            }
+        }
+
+        function updateStats() {
+            animateStatUpdate('totalPoints', gameData.totalPoints.toLocaleString());
+            animateStatUpdate('completedDays', gameData.completedDays);
+            animateStatUpdate('currentStreak', gameData.currentStreak);
+            
+            const progress = (gameData.completedDays / 31) * 100;
+            const progressBar = document.getElementById('progressFill');
+            if (progressBar) {
+                progressBar.style.width = `${progress}%`;
+            }
+            
+            // Update rank based on points with animation
+            updateUserRank();
+            
+            // Simulate other players joining when user completes challenges
+            if (gameData.completedDays > 0) {
+                activePlayerCount += Math.floor(Math.random() * 3) + 1;
+                updateActivePlayerCount();
+            }
+        }
+
+        function updateUserRank() {
+            const userPoints = gameData.totalPoints;
+            let rank = leaderboardData.length + 1;
+            
+            for (let i = 0; i < leaderboardData.length; i++) {
+                if (userPoints > leaderboardData[i].points) {
+                    rank = i + 1;
+                    break;
+                }
+            }
+            
+            document.getElementById('rank').textContent = `#${rank}`;
+        }
+
+        function updateWeekProgress() {
+            for (let week = 1; week <= 5; week++) {
+                let startDay, endDay;
+                switch(week) {
+                    case 1: startDay = 1; endDay = 3; break;
+                    case 2: startDay = 6; endDay = 10; break;
+                    case 3: startDay = 13; endDay = 17; break;
+                    case 4: startDay = 20; endDay = 24; break;
+                    case 5: startDay = 27; endDay = 31; break;
+                }
+                
+                let completed = 0;
+                for (let day = startDay; day <= endDay; day++) {
+                    if (gameData.completedChallenges.has(day)) completed++;
+                }
+                
+                const total = endDay - startDay + 1;
+                document.getElementById(`week${week}Progress`).textContent = `${completed}/${total} completed`;
+            }
+        }
+
+        function updateLeaderboard() {
+            const leaderboardList = document.getElementById('leaderboardList');
+            
+            // Create combined leaderboard with current user
+            const combinedLeaderboard = [...leaderboardData];
+            
+            // Insert current user if they have points
+            if (gameData.totalPoints > 0) {
+                const userEntry = {
+                    name: gameData.username,
+                    avatar: gameData.avatar,
+                    points: gameData.totalPoints,
+                    isCurrentUser: true
+                };
+                
+                // Find correct position
+                let inserted = false;
+                for (let i = 0; i < combinedLeaderboard.length; i++) {
+                    if (gameData.totalPoints > combinedLeaderboard[i].points) {
+                        combinedLeaderboard.splice(i, 0, userEntry);
+                        inserted = true;
+                        break;
+                    }
+                }
+                
+                if (!inserted) {
+                    combinedLeaderboard.push(userEntry);
+                }
+            }
+            
+            // Update ranks
+            combinedLeaderboard.forEach((entry, index) => {
+                entry.rank = index + 1;
+            });
+            
+            // Display top 10
+            const topTen = combinedLeaderboard.slice(0, 10);
+            
+            leaderboardList.innerHTML = topTen.map(entry => `
+                <div class="leaderboard-item ${entry.rank <= 3 ? 'rank-' + entry.rank : ''} ${entry.isCurrentUser ? 'current-user' : ''}">
+                    <div class="player-info">
+                        <div class="player-rank">#${entry.rank}</div>
+                        <div class="player-avatar">${entry.avatar}</div>
+                        <div class="player-name">${entry.name}${entry.isCurrentUser ? ' (You)' : ''}</div>
+                    </div>
+                    <div class="player-score">${entry.points.toLocaleString()} pts</div>
+                </div>
+            `).join('');
+        }
+
+        function generateDailyChallenge(day) {
+            const topics = [
+                "Multi-Factor Authentication", "Secure Wi-Fi Networks", "Software Updates", 
+                "Data Backup Security", "Social Media Privacy", "Mobile Device Security", 
+                "IoT Device Protection", "Cloud Storage Safety", "Identity Protection", 
+                "Ransomware Prevention", "Email Security", "Browser Safety",
+                "Public Wi-Fi Risks", "Password Managers", "Phishing Recognition"
+            ];
+            
+            const randomTopic = topics[(day - 1) % topics.length];
+            
+            return {
+                title: `Day ${day}: ${randomTopic} 🛡️`,
+                question: `What's the most important security practice for ${randomTopic.toLowerCase()} at Northeastern?`,
+                options: [
+                    "Always choose the fastest option",
+                    "Prioritize convenience over security",
+                    "Follow cybersecurity best practices",
+                    "Ignore security warnings"
+                ],
+                correct: 2,
+                explanation: `Following cybersecurity best practices is essential for ${randomTopic.toLowerCase()}. Northeastern provides resources and training to help you stay secure!`,
+                tip: `💡 CyberHusky Tip: When in doubt about ${randomTopic.toLowerCase()}, contact Northeastern ITS for guidance!`,
+                points: 100 + (day * 5)
+            };
+        }
+
+        function advanceDay() {
+            // Simulate advancing to next day (for demo purposes only)
+            // Remove this function in production and use real dates
+            const currentGameDate = new Date('2025-10-01');
+            currentGameDate.setDate(currentGameDate.getDate() + gameData.completedDays);
+            
+            if (currentGameDate <= new Date('2025-10-31')) {
+                generateCalendar();
+                
+                // Continue advancing every 30 seconds for demo
+                setTimeout(() => {
+                    if (gameData.completedDays < 31) {
+                        advanceDay();
+                    }
+                }, 30000);
+            }
+        }
+
+        // Close modal functionality
+        document.getElementById('closeBtn').addEventListener('click', function() {
+            document.getElementById('challengeModal').style.display = 'none';
+        });
+
+        window.addEventListener('click', function(event) {
+            const modal = document.getElementById('challengeModal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+
+        // Initialize profile setup when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            try {
+                initProfileSetup();
+            } catch (error) {
+                console.error('Error initializing profile setup:', error);
+            }
+        });
+    </script>
+</body>
+</html>
